@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accurate Calculation - Body Fat Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Body Fat Predictor</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="form-header">
+            <h1>Accurate Calculation</h1>
+            <p>Enter all measurements for the most precise body fat prediction</p>
+        </div>
+
+        <form method="POST" action="/predict/accurate" class="prediction-form">
+            <h3>Basic Information</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" name="age" required min="18" max="100" step="1" placeholder="e.g., 25">
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" required min="40" max="200" step="0.1" placeholder="e.g., 75.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" name="height" required min="140" max="220" step="0.1" placeholder="e.g., 175">
+                </div>
+            </div>
+
+            <h3>Body Circumference Measurements (cm)</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="neck">Neck</label>
+                    <input type="number" id="neck" name="neck" required min="25" max="50" step="0.1" placeholder="e.g., 37">
+                    <small>Below the larynx</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="chest">Chest</label>
+                    <input type="number" id="chest" name="chest" required min="70" max="150" step="0.1" placeholder="e.g., 95">
+                    <small>At nipple level</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="abdomen">Abdomen/Waist</label>
+                    <input type="number" id="abdomen" name="abdomen" required min="60" max="150" step="0.1" placeholder="e.g., 85">
+                    <small>At navel level</small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="hip">Hip</label>
+                    <input type="number" id="hip" name="hip" required min="70" max="150" step="0.1" placeholder="e.g., 100">
+                    <small>Widest point</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="thigh">Thigh</label>
+                    <input type="number" id="thigh" name="thigh" required min="40" max="80" step="0.1" placeholder="e.g., 58">
+                    <small>Upper thigh</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="knee">Knee</label>
+                    <input type="number" id="knee" name="knee" required min="30" max="50" step="0.1" placeholder="e.g., 38">
+                    <small>At the kneecap</small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ankle">Ankle</label>
+                    <input type="number" id="ankle" name="ankle" required min="15" max="35" step="0.1" placeholder="e.g., 23">
+                    <small>Narrowest point</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="biceps">Biceps</label>
+                    <input type="number" id="biceps" name="biceps" required min="20" max="50" step="0.1" placeholder="e.g., 32">
+                    <small>Relaxed, at widest</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="forearm">Forearm</label>
+                    <input type="number" id="forearm" name="forearm" required min="20" max="40" step="0.1" placeholder="e.g., 28">
+                    <small>Widest point</small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="wrist">Wrist</label>
+                    <input type="number" id="wrist" name="wrist" required min="13" max="25" step="0.1" placeholder="e.g., 18">
+                    <small>Distal to styloid</small>
+                </div>
+            </div>
+
+            <div class="measurement-tips">
+                <h3>Important Measurement Tips:</h3>
+                <ul>
+                    <li><strong>Use a flexible measuring tape</strong> (tailor's tape works best)</li>
+                    <li><strong>Measure in the morning</strong> before eating or drinking</li>
+                    <li><strong>Stand naturally</strong> and breathe normally</li>
+                    <li><strong>Keep tape snug</strong> but not tight (no indentation)</li>
+                    <li><strong>Take 2-3 measurements</strong> of each area and use the average</li>
+                    <li><strong>Record in centimeters</strong> with one decimal place</li>
+                </ul>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success btn-large">Calculate Body Fat</button>
+                <a href="/" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Body Fat Predictor | Data Science Semester Project</p>
+        </div>
+    </footer>
+</body>
+</html>

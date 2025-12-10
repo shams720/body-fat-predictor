@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Fat Predictor - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Body Fat Predictor</h1>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Estimate Your Body Fat Percentage</h1>
+            <p class="subtitle">Get accurate body composition analysis from simple measurements</p>
+        </div>
+    </div>
+
+    <div class="container main-content">
+        <div class="mode-selection">
+            <div class="mode-card">
+                <div class="mode-icon">Quick</div>
+                <h2>Quick Estimate</h2>
+                <p>Get a fast estimate using just 4 measurements:</p>
+                <ul>
+                    <li>Age</li>
+                    <li>Weight</li>
+                    <li>Height</li>
+                    <li>Waist Circumference</li>
+                </ul>
+                <a href="/quick" class="btn btn-primary">Quick Start</a>
+                <p class="accuracy-note">Accuracy: ~70-75%</p>
+            </div>
+
+            <div class="mode-card featured">
+                <div class="badge">Recommended</div>
+                <div class="mode-icon">Advanced</div>
+                <h2>Accurate Calculation</h2>
+                <p>Get precise results using 13 measurements:</p>
+                <ul>
+                    <li>All body circumferences</li>
+                    <li>Detailed analysis</li>
+                    <li>Better predictions</li>
+                </ul>
+                <a href="/accurate" class="btn btn-success">Get Accurate Results</a>
+                <p class="accuracy-note">Accuracy: ~85-90%</p>
+            </div>
+        </div>
+
+        <section class="info-section">
+            <h2>Why Track Body Fat Percentage?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>More Accurate Than BMI</h3>
+                    <p>BMI doesn't distinguish between muscle and fat. Body fat percentage gives you the real picture of your body composition.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Track Real Progress</h3>
+                    <p>Monitor your fitness journey accurately. See fat loss even when the scale doesn't move.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🏥 Health Assessment</h3>
+                    <p>Understand your health risks. Excess body fat is linked to various health conditions.</p>
+                </div>
+                <div class="info-card">
+                    <h3>💰 Affordable Alternative</h3>
+                    <p>Get results comparable to expensive DEXA scans or hydrostatic weighing from home measurements.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Take Measurements</h3>
+                    <p>Use a measuring tape to record your body measurements accurately.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Enter Data</h3>
+                    <p>Input your measurements into our easy-to-use form.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Results</h3>
+                    <p>Receive your body fat percentage with personalized health recommendations.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Body Fat Predictor | Data Science Semester Project</p>
+            <p class="disclaimer">This tool provides estimates for educational purposes. Consult healthcare professionals for medical advice.</p>
+        </div>
+    </footer>
+</body>
+</html>

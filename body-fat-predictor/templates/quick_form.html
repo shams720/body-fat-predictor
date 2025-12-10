@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Estimate - Body Fat Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Body Fat Predictor</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="form-header">
+            <h1>Quick Estimate</h1>
+            <p>Enter 4 basic measurements for a fast body fat estimate</p>
+        </div>
+
+        <form method="POST" action="/predict/quick" class="prediction-form">
+            <div class="form-group">
+                <label for="age">Age (years)</label>
+                <input type="number" id="age" name="age" required min="18" max="100" step="1" placeholder="e.g., 25">
+                <small>Your age in years</small>
+            </div>
+
+            <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" name="weight" required min="40" max="200" step="0.1" placeholder="e.g., 75.5">
+                <small>Your body weight in kilograms</small>
+            </div>
+
+            <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" name="height" required min="140" max="220" step="0.1" placeholder="e.g., 175">
+                <small>Your height in centimeters</small>
+            </div>
+
+            <div class="form-group">
+                <label for="abdomen">Waist/Abdomen Circumference (cm)</label>
+                <input type="number" id="abdomen" name="abdomen" required min="60" max="150" step="0.1" placeholder="e.g., 85">
+                <small>Measure at the level of your navel</small>
+            </div>
+
+            <div class="measurement-tips">
+                <h3>Measurement Tips:</h3>
+                <ul>
+                    <li>Use a flexible measuring tape</li>
+                    <li>Measure in the morning before eating</li>
+                    <li>Stand naturally, don't suck in your stomach</li>
+                    <li>Keep the tape parallel to the floor</li>
+                </ul>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">Calculate Body Fat</button>
+                <a href="/" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </form>
+
+        <div class="info-box">
+            <h4>ℹ️ About Quick Estimate</h4>
+            <p>This mode uses your key measurements along with statistical averages for other body parts. 
+            It provides a good estimate (70-75% accuracy) in under a minute. For more precise results, 
+            try our <a href="/accurate">Accurate Calculation</a> mode.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Body Fat Predictor | Data Science Semester Project</p>
+        </div>
+    </footer>
+</body>
+</html>

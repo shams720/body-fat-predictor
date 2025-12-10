@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Results - Body Fat Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Body Fat Predictor</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="results-header">
+            <h1>Your Body Composition Results</h1>
+            <p class="mode-badge">{% if mode == 'quick' %}Quick Estimate{% else %}Accurate Calculation{% endif %}</p>
+        </div>
+
+        <div class="results-grid">
+            <div class="result-card primary">
+                <h2>Body Fat Percentage</h2>
+                <div class="big-number {{ color }}">{{ body_fat }}%</div>
+                <div class="category-badge badge-{{ color }}">{{ category }}</div>
+            </div>
+
+            <div class="result-card">
+                <h3>BMI Comparison</h3>
+                <div class="metric">
+                    <span class="metric-label">Your BMI:</span>
+                    <span class="metric-value">{{ bmi }}</span>
+                </div>
+                <p class="info-text">Body fat percentage is more accurate than BMI for assessing body composition. 
+                BMI doesn't distinguish between muscle and fat mass.</p>
+            </div>
+        </div>
+
+        <div class="category-chart">
+            <h3>Body Fat Categories (Male)</h3>
+            <div class="chart-bars">
+                <div class="chart-bar" style="background: #dc3545; width: 12%;">
+                    <span>Essential<br>&lt;6%</span>
+                </div>
+                <div class="chart-bar" style="background: #28a745; width: 20%;">
+                    <span>Athletic<br>6-13%</span>
+                </div>
+                <div class="chart-bar" style="background: #17a2b8; width: 16%;">
+                    <span>Fitness<br>14-17%</span>
+                </div>
+                <div class="chart-bar" style="background: #ffc107; width: 26%;">
+                    <span>Average<br>18-24%</span>
+                </div>
+                <div class="chart-bar" style="background: #dc3545; width: 26%;">
+                    <span>Obese<br>&gt;25%</span>
+                </div>
+            </div>
+            <div class="your-position" style="left: {{ (body_fat / 50 * 100) }}%;">
+                <div class="position-marker">📍 You</div>
+            </div>
+        </div>
+
+        <div class="recommendations-section">
+            <h2>💡 Personalized Recommendations</h2>
+            <div class="recommendations-list">
+                {% for recommendation in recommendations %}
+                <div class="recommendation-item">
+                    <span class="recommendation-text">{{ recommendation }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>What This Means</h3>
+                {% if category == "Athletic" %}
+                <p>Your body fat percentage indicates excellent physical fitness. This level is typical for athletes and very active individuals.</p>
+                {% elif category == "Fitness" %}
+                <p>You're in a healthy range that balances good fitness with adequate essential fat for body functions.</p>
+                {% elif category == "Average" %}
+                <p>While acceptable, there's room for improvement in body composition through diet and exercise.</p>
+                {% elif category == "Obese" %}
+                <p>A higher body fat percentage may increase health risks. Consider consulting healthcare professionals.</p>
+                {% else %}
+                <p>Essential fat levels that are too low can be harmful. Consult a healthcare professional.</p>
+                {% endif %}
+            </div>
+
+            <div class="info-card">
+                <h3>Next Steps</h3>
+                <ul>
+                    <li>Track your progress by measuring monthly</li>
+                    <li>Take photos for visual comparison</li>
+                    <li>Focus on sustainable lifestyle changes</li>
+                    <li>Combine strength training with cardio</li>
+                    <li>Maintain adequate protein intake (1.6-2.2g/kg)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/" class="btn btn-primary">Calculate Again</a>
+            {% if mode == 'quick' %}
+            <a href="/accurate" class="btn btn-success">Try Accurate Mode</a>
+            {% endif %}
+        </div>
+
+        <div class="disclaimer-box">
+            <h4>Important Disclaimer</h4>
+            <p>This calculator provides <strong>estimates</strong> based on statistical models trained on body composition data. 
+            Results should be used for <strong>educational and tracking purposes</strong> only. For medical decisions or 
+            precise body composition analysis, consult healthcare professionals and consider clinical methods like DEXA scans.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Body Fat Predictor | Data Science Semester Project</p>
+        </div>
+    </footer>
+</body>
+</html>
